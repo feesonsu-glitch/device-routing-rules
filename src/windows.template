@@ -1,0 +1,29 @@
+# Clash Verge Rev | 仅用于 TAG 的订阅扩展配置（Merge）
+# 先导入 TAG Clash Meta 订阅，再粘贴本文件全文。勿作为独立订阅导入。
+# 使用规则模式。首次启用请核对 TAG主节点 和 AI办公 均选中新加坡 03。
+# 保留订阅的 proxies / proxy-providers，替换分组和规则，不改 DNS 或 TUN。
+proxy-groups:
+  - name: TAG主节点
+    type: select
+    include-all: true
+    exclude-filter: '(?i)剩余流量|套餐到期|到期时间|下次重置|官网地址|过期时间'
+    default-selected: "🇸🇬 新加坡 03丨1x SG"
+    empty-fallback: REJECT
+  - name: AI办公
+    type: select
+    proxies: [TAG主节点]
+    include-all: true
+    filter: '(?i)新加坡|日本|Singapore|Japan|🇸🇬|🇯🇵|\b(SG|JP)\b'
+    default-selected: "🇸🇬 新加坡 03丨1x SG"
+  - name: 海外协作
+    type: select
+    proxies: [TAG主节点]
+    include-all: true
+    filter: '(?i)新加坡|日本|香港|Singapore|Japan|Hong Kong|🇸🇬|🇯🇵|🇭🇰|\b(SG|JP|HK)\b'
+    default-selected: TAG主节点
+  - name: 影音娱乐
+    type: select
+    proxies: [TAG主节点]
+    include-all: true
+    filter: '(?i)新加坡|日本|香港|Singapore|Japan|Hong Kong|🇸🇬|🇯🇵|🇭🇰|\b(SG|JP|HK)\b'
+    default-selected: TAG主节点

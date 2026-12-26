@@ -1,0 +1,353 @@
+# Clash Verge Rev | 仅用于 TAG 的订阅扩展配置（Merge）
+# 先导入 TAG Clash Meta 订阅，再粘贴本文件全文。勿作为独立订阅导入。
+# 使用规则模式。首次启用请核对 TAG主节点 和 AI办公 均选中新加坡 03。
+# 保留订阅的 proxies / proxy-providers，替换分组和规则，不改 DNS 或 TUN。
+proxy-groups:
+  - name: TAG主节点
+    type: select
+    include-all: true
+    exclude-filter: '(?i)剩余流量|套餐到期|到期时间|下次重置|官网地址|过期时间'
+    default-selected: "🇸🇬 新加坡 03丨1x SG"
+    empty-fallback: REJECT
+  - name: AI办公
+    type: select
+    proxies: [TAG主节点]
+    include-all: true
+    filter: '(?i)新加坡|日本|Singapore|Japan|🇸🇬|🇯🇵|\b(SG|JP)\b'
+    default-selected: "🇸🇬 新加坡 03丨1x SG"
+  - name: 海外协作
+    type: select
+    proxies: [TAG主节点]
+    include-all: true
+    filter: '(?i)新加坡|日本|香港|Singapore|Japan|Hong Kong|🇸🇬|🇯🇵|🇭🇰|\b(SG|JP|HK)\b'
+    default-selected: TAG主节点
+  - name: 影音娱乐
+    type: select
+    proxies: [TAG主节点]
+    include-all: true
+    filter: '(?i)新加坡|日本|香港|Singapore|Japan|Hong Kong|🇸🇬|🇯🇵|🇭🇰|\b(SG|JP|HK)\b'
+    default-selected: TAG主节点
+rule-providers:
+  route-tv:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/tv.yaml
+    path: ./ruleset/device-routing/tv.yaml
+    interval: 21600
+  route-ai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/ai.yaml
+    path: ./ruleset/device-routing/ai.yaml
+    interval: 21600
+  route-media:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/media.yaml
+    path: ./ruleset/device-routing/media.yaml
+    interval: 21600
+  route-work:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/work.yaml
+    path: ./ruleset/device-routing/work.yaml
+    interval: 21600
+  route-direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/direct.yaml
+    path: ./ruleset/device-routing/direct.yaml
+    interval: 21600
+  route-apple-ip:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/apple-ip.yaml
+    path: ./ruleset/device-routing/apple-ip.yaml
+    interval: 21600
+  route-proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/proxy.yaml
+    path: ./ruleset/device-routing/proxy.yaml
+    interval: 21600
+  route-base07:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base07.yaml
+    path: ./ruleset/device-routing/base07.yaml
+    interval: 21600
+  route-base08:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base08.yaml
+    path: ./ruleset/device-routing/base08.yaml
+    interval: 21600
+  route-base09:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base09.yaml
+    path: ./ruleset/device-routing/base09.yaml
+    interval: 21600
+  route-base10:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base10.yaml
+    path: ./ruleset/device-routing/base10.yaml
+    interval: 21600
+  route-base11:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base11.yaml
+    path: ./ruleset/device-routing/base11.yaml
+    interval: 21600
+  route-base12:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base12.yaml
+    path: ./ruleset/device-routing/base12.yaml
+    interval: 21600
+  route-base13:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base13.yaml
+    path: ./ruleset/device-routing/base13.yaml
+    interval: 21600
+  route-base14:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base14.yaml
+    path: ./ruleset/device-routing/base14.yaml
+    interval: 21600
+  route-base15:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base15.yaml
+    path: ./ruleset/device-routing/base15.yaml
+    interval: 21600
+  route-base16:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base16.yaml
+    path: ./ruleset/device-routing/base16.yaml
+    interval: 21600
+  route-base17:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base17.yaml
+    path: ./ruleset/device-routing/base17.yaml
+    interval: 21600
+  route-base18:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base18.yaml
+    path: ./ruleset/device-routing/base18.yaml
+    interval: 21600
+  route-base19:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base19.yaml
+    path: ./ruleset/device-routing/base19.yaml
+    interval: 21600
+  route-base20:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base20.yaml
+    path: ./ruleset/device-routing/base20.yaml
+    interval: 21600
+  route-base21:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base21.yaml
+    path: ./ruleset/device-routing/base21.yaml
+    interval: 21600
+  route-base22:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base22.yaml
+    path: ./ruleset/device-routing/base22.yaml
+    interval: 21600
+  route-base23:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base23.yaml
+    path: ./ruleset/device-routing/base23.yaml
+    interval: 21600
+  route-base24:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base24.yaml
+    path: ./ruleset/device-routing/base24.yaml
+    interval: 21600
+  route-base25:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base25.yaml
+    path: ./ruleset/device-routing/base25.yaml
+    interval: 21600
+  route-base26:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base26.yaml
+    path: ./ruleset/device-routing/base26.yaml
+    interval: 21600
+  route-base27:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base27.yaml
+    path: ./ruleset/device-routing/base27.yaml
+    interval: 21600
+  route-base28:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base28.yaml
+    path: ./ruleset/device-routing/base28.yaml
+    interval: 21600
+  route-base29:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base29.yaml
+    path: ./ruleset/device-routing/base29.yaml
+    interval: 21600
+  route-base30:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base30.yaml
+    path: ./ruleset/device-routing/base30.yaml
+    interval: 21600
+  route-base31:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base31.yaml
+    path: ./ruleset/device-routing/base31.yaml
+    interval: 21600
+  route-base32:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base32.yaml
+    path: ./ruleset/device-routing/base32.yaml
+    interval: 21600
+  route-base33:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base33.yaml
+    path: ./ruleset/device-routing/base33.yaml
+    interval: 21600
+  route-base34:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base34.yaml
+    path: ./ruleset/device-routing/base34.yaml
+    interval: 21600
+  route-base35:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base35.yaml
+    path: ./ruleset/device-routing/base35.yaml
+    interval: 21600
+  route-base36:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base36.yaml
+    path: ./ruleset/device-routing/base36.yaml
+    interval: 21600
+  route-base37:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base37.yaml
+    path: ./ruleset/device-routing/base37.yaml
+    interval: 21600
+  route-base38:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base38.yaml
+    path: ./ruleset/device-routing/base38.yaml
+    interval: 21600
+  route-base39:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/feesonsu-glitch/device-routing-rules/main/sets/base39.yaml
+    path: ./ruleset/device-routing/base39.yaml
+    interval: 21600
+rules:
+  - RULE-SET,route-tv,影音娱乐
+  - RULE-SET,route-ai,AI办公
+  - RULE-SET,route-media,影音娱乐
+  - RULE-SET,route-work,海外协作
+  - RULE-SET,route-direct,DIRECT
+  - RULE-SET,route-apple-ip,DIRECT,no-resolve
+  - RULE-SET,route-proxy,TAG主节点
+  - RULE-SET,route-base07,DIRECT
+  - RULE-SET,route-base08,TAG主节点
+  - RULE-SET,route-base09,DIRECT
+  - RULE-SET,route-base10,TAG主节点
+  - RULE-SET,route-base11,DIRECT
+  - RULE-SET,route-base12,TAG主节点
+  - RULE-SET,route-base13,DIRECT
+  - RULE-SET,route-base14,TAG主节点
+  - RULE-SET,route-base15,DIRECT
+  - RULE-SET,route-base16,TAG主节点
+  - RULE-SET,route-base17,DIRECT
+  - RULE-SET,route-base18,DIRECT,no-resolve
+  - RULE-SET,route-base19,DIRECT
+  - RULE-SET,route-base20,TAG主节点
+  - RULE-SET,route-base21,DIRECT
+  - RULE-SET,route-base22,TAG主节点
+  - RULE-SET,route-base23,DIRECT
+  - RULE-SET,route-base24,TAG主节点
+  - RULE-SET,route-base25,影音娱乐
+  - RULE-SET,route-base26,TAG主节点
+  - RULE-SET,route-base27,AI办公
+  - RULE-SET,route-base28,TAG主节点
+  - RULE-SET,route-base29,AI办公
+  - RULE-SET,route-base30,TAG主节点
+  - RULE-SET,route-base31,AI办公
+  - RULE-SET,route-base32,TAG主节点
+  - RULE-SET,route-base33,AI办公
+  - RULE-SET,route-base34,TAG主节点
+  - RULE-SET,route-base35,TAG主节点,no-resolve
+  - RULE-SET,route-base36,TAG主节点
+  - RULE-SET,route-base37,TAG主节点,no-resolve
+  - RULE-SET,route-base38,TAG主节点
+  - RULE-SET,route-base39,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,TAG主节点

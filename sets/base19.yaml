@@ -1,0 +1,15 @@
+payload:
+  - DOMAIN-SUFFIX,dns.pub
+  - DOMAIN-SUFFIX,doh.pub
+  - DOMAIN-SUFFIX,qyer.com
+  - DOMAIN-SUFFIX,qyerstatic.com
+  - DOMAIN-SUFFIX,raychase.net
+  - DOMAIN-SUFFIX,redacted.ch
+  - DOMAIN-SUFFIX,ronghub.com
+  - DOMAIN-SUFFIX,rsc.org
+  - DOMAIN-SUFFIX,ruguoapp.com
+  - DOMAIN-SUFFIX,s-microsoft.com
+  - DOMAIN-SUFFIX,s-reader.com
+  - DOMAIN-SUFFIX,sagepub.com
+  - DOMAIN-SUFFIX,sankuai.com
+  - DOMAIN-SUFFIX,sciencedirect.com

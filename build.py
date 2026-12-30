@@ -70,13 +70,17 @@ def build():
     windows += ["  - GEOIP,CN,DIRECT", "  - MATCH,TAG主节点"]
     output["routing.conf"] = (ROOT/"src/apple.template").read_text().replace("{{RULES}}", "\n".join(apple))
     output["windows.yaml"] = (ROOT/"src/windows.template").read_text() + "rule-providers:\n" + "\n".join(providers) + "\nrules:\n" + "\n".join(windows) + "\n"
-    for host, expected in {
+    checks = {
         "download-ap-aoc.tv.apple.com":"影音娱乐", "vod-ap-aoc.tv.apple.com":"影音娱乐",
         "apps.apple.com":"DIRECT", "icloud.com":"DIRECT", "www.jd.com":"DIRECT",
         "api.openai.com":"AI办公", "claude.ai":"AI办公", "gemini.google.com":"AI办公",
         "github.com":"海外协作", "youtubei.googleapis.com":"影音娱乐",
-        "www.netflix.com":"影音娱乐", "seller.taobao.com":"DIRECT"
-    }.items():
+        "www.netflix.com":"影音娱乐", "seller.taobao.com":"DIRECT",
+        "daily-cloudcode-pa.googleapis.com":"AI办公", "cloudcode-pa.googleapis.com":"AI办公",
+        "antigravity.google":"AI办公", "antigravity.google.com":"AI办公",
+        "accounts.google.com":"海外协作", "oauth2.googleapis.com":"海外协作"
+    }
+    for host, expected in checks.items():
         for rule in apple:
             kind, val, *parts = rule.split(",")
             if ((kind == "DOMAIN" and val == host) or
@@ -91,7 +95,7 @@ def build():
         dest = ROOT/file
         dest.parent.mkdir(exist_ok=True)
         dest.write_text(text, encoding="utf-8")
-    print(len(apple), "rules,", len(providers), "sets, 12 domain checks passed")
+    print(len(apple), "rules,", len(providers), "sets,", len(checks), "domain checks passed")
 
 
 if __name__ == "__main__":

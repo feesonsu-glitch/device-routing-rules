@@ -11,6 +11,14 @@ payload:
   - DOMAIN-SUFFIX,gemini.google.com
   - DOMAIN-SUFFIX,aistudio.google.com
   - DOMAIN-SUFFIX,generativelanguage.googleapis.com
+  - DOMAIN-SUFFIX,antigravity.google
+  - DOMAIN-SUFFIX,antigravity.google.com
+  - DOMAIN,cloudcode-pa.googleapis.com
+  - DOMAIN,daily-cloudcode-pa.googleapis.com
+  - DOMAIN,aicode.googleapis.com
+  - DOMAIN,businessaicode.googleapis.com
+  - DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
+  - DOMAIN,antigravity-ide-auto-updater-974169037036.us-central1.run.app
   - DOMAIN-SUFFIX,notebooklm.google.com
   - DOMAIN-SUFFIX,notebooklm.google
   - DOMAIN-SUFFIX,notebooklm.googleapis.com
